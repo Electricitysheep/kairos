@@ -60,7 +60,7 @@ The instructive part: **it made results worse, not better.** On SPY (2020-01-02 
 - **6 Built-in Strategies** — momentum, mean_reversion, conservative, rsi, bb, ensemble
 - **Paper + Live Trading** — via Alpaca (free paper trading)
 - **HTML Reports** — one-click shareable research report
-- **6 Data Sources** — Yahoo Finance, FRED, CoinGecko, DexScreener, Birdeye, Mock
+- **7 Data Sources** — Yahoo Finance, FRED, CoinGecko, DexScreener, Birdeye, AssetFeed (mentions and sentiment), Mock
 
 ### Walk-Forward Optimization
 
@@ -88,10 +88,27 @@ print(result["window_params"])               # params chosen per window
 | `kairos leaderboard AAPL` | Rank all 6 strategies by performance |
 | `kairos backtest --token AAPL` | Walk-Forward backtesting |
 | `kairos compare AAPL MSFT` | Compare tickers side by side |
+| `kairos sentiment crypto:bitcoin` | Daily social mentions and sentiment (needs `ASSETFEED_API_KEY`) |
 | `kairos report AAPL` | Generate an HTML research report |
 | `kairos paper AAPL --qty 10` | Paper trading via Alpaca |
 | `kairos live AAPL --qty 10` | Live trading via Alpaca |
 | `kairos dashboard` | Launch the interactive dashboard |
+
+## Social Mentions and Sentiment
+
+A coin can be given by its ticker (`crypto:BTC`) or its slug (`crypto:bitcoin`).
+`kairos sentiment crypto:bitcoin` (or `stock:AAPL`, `etf:SPY`, `forex:EUR-USD`) prints the last 7
+days of mention counts and a 0-100 sentiment index from the
+[AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=kairos). Set `ASSETFEED_API_KEY` first. The latest
+day can be a couple of days behind today, and a day without an index value shows as `-`.
+
+The data is for reading only: it has no prices and does not feed any agent or backtest.
+
+```python
+from kairos.data.providers import AssetFeedProvider
+
+df = await AssetFeedProvider().fetch_sentiment("crypto:bitcoin")  # columns: mentions, sentiment_index
+```
 
 ## Run with Docker
 

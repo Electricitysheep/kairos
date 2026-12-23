@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- `AssetFeedProvider` and `kairos sentiment <class:identifier>`: daily social mention counts and a
+  sentiment index for the last 7 days (needs `ASSETFEED_API_KEY`).
 - Docker hardening: the image now binds Streamlit to `0.0.0.0` (dashboard is
   actually reachable), runs as a non-root user, installs non-editable, and is
   slimmer via a `.dockerignore`. README documents `docker build` / `docker run`.
