@@ -47,7 +47,7 @@ kairos analyze AAPL  # 实时股票 / 加密货币分析
 - **6 个内建策略** —— momentum, mean_reversion, conservative, rsi, bb, ensemble
 - **纸上 + 实盘交易** —— 通过 Alpaca（免费纸上交易）
 - **HTML 研究报告** —— 一键生成可分享报告
-- **6 个数据源** —— Yahoo Finance, FRED, CoinGecko, DexScreener, Birdeye, Mock
+- **7 个数据源** —— Yahoo Finance, FRED, CoinGecko, DexScreener, Birdeye, AssetFeed（提及量与情绪）, Mock
 
 ## 命令列表
 

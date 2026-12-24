@@ -429,6 +429,45 @@ async def _run_analyze(token: str, strategy: str, days: int, webhook: str | None
 
 
 @app.command()
+def sentiment(
+    token: str = typer.Argument(..., help="class:identifier, e.g. crypto:bitcoin or stock:AAPL"),
+):
+    """Show the last 7 days of social mentions and sentiment from AssetFeed.
+
+    Needs the ASSETFEED_API_KEY environment variable. The latest day can be a
+    couple of days behind today.
+
+    Examples:
+        kairos sentiment crypto:bitcoin
+        kairos sentiment stock:AAPL
+    """
+    asyncio.run(_run_sentiment(token))
+
+
+async def _run_sentiment(token: str) -> None:
+    import pandas as pd
+
+    from kairos.data.providers.assetfeed import AssetFeedProvider
+    from kairos.data.providers.base import DataProviderError
+
+    try:
+        df = await AssetFeedProvider().fetch_sentiment(token)
+    except DataProviderError as e:
+        console.print(str(e), style="red", markup=False)
+        raise typer.Exit(code=1)
+
+    table = Table(title=f"{token} daily social data (AssetFeed)", show_header=True, header_style="bold")
+    table.add_column("Date (UTC)", style="cyan")
+    table.add_column("Mentions", justify="right")
+    table.add_column("Sentiment 0-100", justify="right")
+    for day, row in df.iterrows():
+        cells = ["-" if pd.isna(v) else f"{v:,.0f}" for v in (row["mentions"], row["sentiment_index"])]
+        table.add_row(day.strftime("%Y-%m-%d"), *cells)
+    console.print(table)
+    console.print("[dim]0 = very bearish, 100 = very bullish, - = no value. Not a trading signal.[/dim]")
+
+
+@app.command()
 def report(
     token: str = typer.Argument(..., help="Stock ticker or crypto pair"),
     strategy: str = typer.Option("momentum", "--strategy", "-s", help="Strategy name"),

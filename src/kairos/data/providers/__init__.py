@@ -1,6 +1,7 @@
 """Data provider implementations for real market data."""
 
 from kairos.data.cache import TTLCache
+from kairos.data.providers.assetfeed import AssetFeedProvider
 from kairos.data.providers.base import DataProvider, DataProviderError
 from kairos.data.providers.birdeye import BirdeyeProvider
 from kairos.data.providers.cached import CachedDataProvider
@@ -14,6 +15,7 @@ __all__ = [
     "DataProviderError",
     "CachedDataProvider",
     "TTLCache",
+    "AssetFeedProvider",
     "BirdeyeProvider",
     "CoinGeckoProvider",
     "DexScreenerProvider",
